@@ -15,6 +15,7 @@
 | Python SDK maintainer | [Python package README](../pypi_aion_indian_market_intelligence/README.md) and [package description](../pypi_aion_indian_market_intelligence/PYPI_DESCRIPTION.md) | Public package usage and release-facing copy |
 | MCP/agent maintainer | [MCP distribution source](../publish_assets/aion-mcp-server/README.md) | Published wrapper's narrow tool contract; separately managed MCP source repository is linked there |
 | Hugging Face maintainer | [Model-card source](../distribution/hf_model_aion_indian_market_intelligence/README.md) and [Space source notes](../hf_space_aion_indian_market_intelligence/README.md) | Accurate hosted-API description; legacy Space code is not the website demo contract |
+| Example developer | [Illustrative JSON generator](../distribution/examples/generate_output.py) and [API client notebook](../distribution/examples/sentiment_analysis.ipynb) | Synthetic schema exercises; no unsupported sentiment accuracy or real-time claims |
 | Integration host maintainer | [Continue integration](../distribution/continue/README.md) | MCP configuration examples and access boundaries |
 | Maintainer | [Changelog](../CHANGELOG.md), [Contributing](../CONTRIBUTING.md) | Document history and contribution scope |
 

@@ -1,7 +1,7 @@
-name: AION Indian Market Intelligence for Macro Event & Sector Impact Analysis
+name: AION Indian Market Intelligence MCP integration
 version: 1.0.6
 schema: v1
 mcpServers:
-  - name: AION Indian Market Intelligence for Macro Event & Sector Impact Analysis
+  - name: AION Indian Market Intelligence (hosted API wrapper)
     type: stdio
     command: aion-indian-market-intelligence-mcp
