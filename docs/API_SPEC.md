@@ -1,153 +1,101 @@
-# API Specification
+# IMI — published integration and API contract
 
-## AION Indian Market Intelligence
+**Status:** public documentation reconciled 10 November 2026. This describes published interfaces and known limits, **not** confirmation of a successful authenticated production request. Source of truth: [IMI README](../README.md). [Documentation index](INDEX.md).
 
-AION Indian Market Intelligence (IMI) is a hosted API for Indian financial event
-context. It interprets one caller-supplied headline, optionally with its
-publication time and article body, and returns structured sector and stakeholder
-context. The caller supplies the news text; this endpoint does not ingest feeds,
-fetch regulatory publications, parse PDFs or filings, or monitor markets.
+## Product boundary
 
-The public package is a client and MCP wrapper. It does not include production
-model weights, private taxonomy files, calibration coefficients, backend API
-server code, or training scripts.
+AION Indian Market Intelligence is a hosted interpretation service for **one caller-supplied** Indian financial or policy headline. Optional REST inputs can supply publication time and article body. The endpoint does not fetch RBI/SEBI/NSE/BSE publications, crawl news, verify external sources, parse PDFs/filings, provide a feed or push notifications. Applications implementing any of those functions do so independently.
 
-## Python Client
+### REST API
 
-Install:
-
-```bash
-pip install aion-indian-market-intelligence
-```
-
-Configure:
-
-```bash
-export AION_API_KEY="<your_api_key>"
-```
-
-Use:
-
-```python
-from aion_indian_market_intelligence import analyze
-
-result = analyze("RBI hikes repo rate by 25 bps")
-print(result["sector_vector"])
-```
-
-## Managed API
-
-Endpoint:
-
-```text
+~~~http
 POST https://api.aionanalytics.in/v1/analyze
-```
-
-Headers:
-
-```text
-X-API-Key: <key>
+X-API-Key: YOUR_SERVER_SIDE_API_KEY
 Content-Type: application/json
-```
+~~~
 
-Request:
+Request example:
 
-```json
+~~~json
 {
-  "headline": "RBI hikes repo rate by 25 bps",
+  "headline": "RBI announces a change in the policy repo rate",
   "published_at": "2026-06-05T09:00:00+05:30",
-  "body": "Optional article text supplied by the caller."
+  "body": "Optional article context supplied by your application."
 }
-```
+~~~
 
-`published_at` and `body` are optional. The body can add context when a
-headline is ambiguous. One request analyzes one item.
+| Request field | Published REST contract | Notes |
+|---|---|---|
+| `headline` | Required string | Do not send a feed or multiple unrelated events |
+| `published_at` | Optional string | ISO-8601 datetime is shown in examples; the deployed input validation/accepted boundary formats have not been fully established |
+| `body` | Optional string | REST only in published interfaces; Python 1.0.11 and MCP 1.0.6 do not accept it |
 
-Scope:
+No public maximum headline/body length is claimed because the request-boundary changes are not deployed and validated. Undocumented internal routing/override fields are **not** supported public inputs.
 
-- one headline per request
-- optional caller-supplied article body and publication time
-- no feed ingestion, webhook stream, PDF parsing, filing parsing, or table parsing in this endpoint
-- regulatory or market text must be supplied by the caller; this client does not fetch source feeds
+### Response handling
 
-Response shape:
+| Public field | Interpretation | Required consumer behavior |
+|---|---|---|
+| `headline` | Caller-supplied headline echoed in response | Associate it with your own source ID |
+| `confidence` | Classification confidence, **not** probability of future price movement | Never treat as calibrated market-outcome certainty |
+| `sector_vector` | Canonical signed sector-context mapping; documented configuration has 32 sectors | Preserve signs; handle absent/partial data explicitly |
+| `top_positive_sectors` / `top_negative_sectors` | Optional compact sector summaries | Do not equate with trade instructions |
+| `stakeholder_views` | Optional structured stakeholder interpretation | Keep qualifications, route to human review |
+| `macro_signal` / `vix_regime` | Context when available | Handle null/missing values |
+| `cultural_context` | Conditional context indicator/explanation | Handle unsupported/missing cases |
 
-```json
-{
-  "headline": "string",
-  "confidence": "float",
-  "macro_signal": "float|null",
-  "vix_regime": "string|null",
-  "sector_vector": {},
-  "top_positive_sectors": {},
-  "top_negative_sectors": {},
-  "stakeholder_views": {},
-  "cultural_context": {
-    "detected": "boolean",
-    "explanation": "string"
-  }
-}
-```
+**Field entitlement warning:** the audited public scrubber exposes a shared projection; the exact promised fields per Free/Builder/Professional plan remain a product-owner decision. Do not claim server-enforced field gating until approved and verified. Ignore additional unrecognized response keys, and never rely on internal identifier or execution fields.
 
-`sector_vector` is the canonical output key. There is no public
-`sector_impacts` replacement key.
+A synthetic schema illustration is available in the [README](../README.md#how-to-interpret-and-consume-the-response). Example sector values there are explicitly fictional, **not a live IMI prediction**.
 
-The public response omits internal event identifiers and execution-oriented
-fields. The IMI free API plan is available once per verified user/account and
-includes JSON REST access with `sector_vector` and `stakeholder_views`: 10
-successful requests per rolling 30 days, up to 10 in any rolling 24 hours.
-It requires a verified email and server-verified passkey; free key issuance is
-also limited by device and network. Other quotas and integration entitlements
-depend on the plan. See the [current API catalogue](https://aionanalytics.in/apis).
+## Python client — published version 1.0.11
 
-The website demo key is separate from an API key: it is issued once per email,
-allows up to 3 IMI analyses per browser/device pass and 30 per network per
-rolling 7 days, and cannot call this endpoint. An optional passkey raises the
-demo allowance to 10 analyses per passkey. Passkey verification happens on the
-visitor's device; AION receives no biometric data. See the [website demo access
-page](https://aionanalytics.in/demo/key).
+~~~bash
+pip install aion-indian-market-intelligence
+~~~
 
-## MCP Server
+~~~python
+from aion_indian_market_intelligence import AIONClient
 
-Console entrypoint:
+client = AIONClient(base_url="https://api.aionanalytics.in")
+result = client.analyze("RBI announces a change in the policy repo rate")
+print(result.get("sector_vector") or {})
+~~~
 
-```bash
-aion-indian-market-intelligence-mcp --transport stdio
-```
+The published `analyze()` accepts `headline` plus optional `published_at`. It **does not** accept `body=`. An authenticated, entitled `AION_API_KEY` is required. Version 1.0.11 still has a legacy API hostname as its default; explicitly pass the canonical base URL until a compatible published version corrects this.
 
-Legacy console aliases may exist for compatibility, but the canonical public
-identity is `aion-indian-market-intelligence`.
+## Separate MCP wrapper — published version 1.0.6
 
-MCP tool:
+~~~bash
+uvx aion-indian-market-intelligence-mcp
+~~~
 
-```text
+Tool contract:
+
+~~~text
 analyze_news(headline: str, published_at: str | None = None)
-```
+~~~
 
-The published MCP server exposes `analyze_news(headline, published_at)` and
-returns `sector_vector`. It calls the hosted API; it is not local inference. The
-REST API and Python client expose the documented public response. The MCP
-wrapper does not execute orders, route orders, provide advice, or claim
-guaranteed market outcomes.
+Returns `sector_vector` only. Does not return all REST fields, fetch feeds, run local inference or execute trades. Configure the API key in the MCP host's secret mechanism.
 
-## Public Boundary
+## Access, plans and browser demo
 
-Public surfaces document:
+According to the audited catalogue, the Free REST plan is configured for 10 successful requests per rolling 30 days and a 10-per-rolling-24-hours limit, with verified email and a verified passkey. Other plans have different quotas and integration entitlements; use the [current catalogue](https://aionanalytics.in/apis) for commercial terms. **Live signup, passkey and quota lifecycle were not verified end to end in the audit.**
 
-- macro event intelligence
-- sector impact analysis
-- policy impact analysis
-- event-driven market intelligence
-- sector exposure intelligence
-- MCP-compatible Indian market intelligence workflows
+**Availability notice (10 November 2026):** new passkey enrollment is temporarily unavailable. New API-key issuance must not be presented as immediately available until the authorized release is complete.
 
-Public surfaces do not disclose:
+The [website browser demo](https://aionanalytics.in/demo/key) is separate from an API key: the audited website configuration provides three IMI analyses per device/browser pass per rolling seven days, 30 per network per rolling seven days, and an optional verified-passkey allowance of ten. This is **not** an additional API entitlement. The demo is subject to its own current access terms.
 
-- model weights
-- private taxonomy files
-- production coefficients
-- backend API server code
-- autonomous review queues
-- training scripts
-- calibration scripts
-- rule-generation logic
+## Errors, retries and real-time integration
+
+An application can invoke the API promptly after **its own source or event queue** produces a headline, but IMI provides no streaming transport, scheduled monitoring or latency SLA. See [event-driven workflow and safe handler](../README.md#event-driven-or-near-real-time-integration).
+
+Treat missing authorization (401/403), quota/rate rejection (429), invalid input, upstream failures and malformed responses as distinct application states. Use bounded retries and preserve the original event identifier. Never turn a failure into a neutral/positive market signal.
+
+**Pending deployment:** the isolated Phase 3/Release A candidate sanitizes raw upstream error details and changes passkey registration behavior, but these are **not deployed**. Do not document proposed response codes or registration grants as the active server contract.
+
+## Privacy, provenance and limits
+
+The caller must be authorized to supply its text and must preserve its own primary source. Live request/retention and optional downstream processor configuration have not been fully verified. Submit only necessary content; do not assume private data can be retained or redistributed without the relevant agreement. The hosted inference engine, weights, taxonomy coefficients, training scripts, internal rule/assignment fields and billing implementation are proprietary and are not part of this repository.
+
+IMI output is informational context for human-reviewed use, not an investment recommendation, broker execution instruction, guaranteed classification or market-return forecast.

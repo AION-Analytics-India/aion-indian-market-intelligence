@@ -1,5 +1,13 @@
 # Changelog
 
+## [Public documentation reconciliation] — 2026-11-10
+
+- Established `docs/INDEX.md` and `docs/PUBLICATION_STATUS.md` as the canonical IMI documentation map and cross-platform release ledger.
+- Reconciled API, SDK, MCP, Hugging Face, Continue, PyPI-description and marketplace *source documents* with the published interface versions and the integration diagrams introduced in README commit `09c47e8`.
+- Clarified caller-supplied input, consumer-built event-driven workflows, optional fields, synthetic examples, the legacy Python 1.0.11 host/default, MCP 1.0.6's sector-vector-only output and the separate website-demo allowance.
+- Recorded temporary new-passkey-enrollment unavailability and unresolved plan-specific field gates; did not claim a production security fix, validated model accuracy or leasing availability.
+- **Documentation-only GitHub change.** No API runtime, billing, database, model, website deployment, Hugging Face/GitLab publication, PyPI package or MCP registry was changed by this commit.
+
 ## [Marketplace Release] — 2026-06-06
 
 ### Changed

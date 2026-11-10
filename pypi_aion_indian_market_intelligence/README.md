@@ -1,113 +1,51 @@
 # aion-indian-market-intelligence
 
-mcp-name: io.github.AION-Analytics/aion-indian-market-intelligence
+[![PyPI](https://img.shields.io/pypi/v/aion-indian-market-intelligence)](https://pypi.org/project/aion-indian-market-intelligence/)  
+**License:** Proprietary hosted-API client. No model weights are distributed.
 
-Macro-event and sector impact intelligence for Indian financial markets.
+AION Indian Market Intelligence is a hosted API for structured Indian sector and stakeholder context from **caller-supplied** financial and policy headlines. This Python package sends requests to the service. It does not provide local inference, automatic feed ingestion, market quotes, alerts, PDF extraction or trade execution.
 
-[![PyPI version](https://img.shields.io/pypi/v/aion-indian-market-intelligence)](https://pypi.org/project/aion-indian-market-intelligence/)
-[![Python](https://img.shields.io/pypi/pyversions/aion-indian-market-intelligence)](https://pypi.org/project/aion-indian-market-intelligence/)
-![License: Proprietary](https://img.shields.io/badge/License-Proprietary-lightgrey.svg)
+## Installation and supported published call
 
-**License:** Proprietary — hosted API access only. No model weights distributed. Not open-source.
-[![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-green)](https://modelcontextprotocol.io)
+~~~bash
+python -m pip install aion-indian-market-intelligence
+~~~
 
-## What it does
+~~~python
+from aion_indian_market_intelligence import AIONClient
 
-aion-indian-market-intelligence is a client package for AION Indian Market Intelligence. It sends Indian financial headlines to the managed AION API and returns structured macro event intelligence built around the canonical `sector_vector` key.
+client = AIONClient(base_url="https://api.aionanalytics.in")
+result = client.analyze(
+    "RBI announces a change in the policy repo rate",
+    published_at="2026-06-05T09:00:00+05:30",
+)
+print(result.get("sector_vector") or {})
+~~~
 
-## Indian Market Intelligence for Macro Event Analysis
+**Required:** An entitled `AION_API_KEY` in the server environment or passed explicitly. Published version **1.0.11** supports `headline` and optional `published_at`, but **not** `body=`. The version's default host is legacy; use the explicit canonical host shown above. The REST endpoint may accept an optional article body; see [API specification](../docs/API_SPEC.md).
 
-Built specifically for Indian markets. The managed API supports macro event analysis, policy impact analysis, sector exposure intelligence, and event-driven market intelligence for Indian financial headlines.
+## Output and uncertainty
 
-## NSE Sector Impact Analysis
+The canonical public context field is `sector_vector`. Other response fields may be present according to the deployed API contract; for example `confidence`, `vix_regime`, `stakeholder_views` or sector summaries. Do not rely on undocumented fields or assume all plans return identical entitled fields. Signed scores are contextual, not forecasts of stock returns, buy/sell instructions or calibrated probabilities.
 
-For every headline, the API emits a `sector_vector`: a per-sector signed weight for sector impact analysis. The public package is an access layer only; production inference, coefficients, model weights, and private runtime logic are not distributed.
-
-## Coverage
-
-- Indian macro event intelligence
-- sector impact analysis through `sector_vector`
-- policy impact analysis for RBI, SEBI, fiscal, commodity, weather, and geopolitical events
-- MCP-compatible Indian market intelligence server
-
-## Quick Start
-
-```bash
-pip install aion-indian-market-intelligence
-```
-
-```python
-from aion_indian_market_intelligence import analyze
-
-result = analyze("RBI raises repo rate by 25 bps to tackle inflation")
-print(result["sector_vector"])
-```
-
-Example output:
-
-```json
+~~~json
 {
-  "headline": "RBI raises repo rate by 25 bps to tackle inflation",
-  "event": "repo_rate_hike",
-  "sector_vector": {
-    "banking": 0.72,
-    "realty": -0.65,
-    "auto": -0.43,
-    "fmcg": -0.18,
-    "it": 0.11
-  },
-  "vix_regime": "elevated",
-  "confidence": 0.81
+  "headline": "Synthetic demonstration only",
+  "sector_vector": {"fictional_sector_a": 0.2, "fictional_sector_b": -0.1},
+  "confidence": 0.65
 }
-```
+~~~
 
-*(Values shown are illustrative of the output schema, not a fixed model response.)*
+**The above response is synthetic schema illustration, not a captured model result or real sector taxonomy.**
 
-## MCP Server for Indian Financial Markets
+## API versus MCP
 
-Run the managed API client as an MCP server so Claude and other MCP clients can request structured sector impact analysis on demand.
+The separately published `aion-indian-market-intelligence-mcp` **1.0.6** invokes hosted analysis through `analyze_news(headline, published_at?)` and returns the `sector_vector` only. An MCP entitlement is not automatically available on the free REST plan; check the [current catalogue](https://aionanalytics.in/apis). The browser demo uses separate credentials and allowance.
 
-Claude Desktop config:
+## Integrations
 
-```json
-{
-  "mcpServers": {
-    "aion-indian-market-intelligence": {
-      "command": "uvx",
-      "args": ["aion-indian-market-intelligence-mcp"]
-    }
-  }
-}
-```
+A consumer may enrich an authorized event stream, portfolio research item, RAG index or internal sector exposure mapping by calling IMI once per headline. The consumer must supply event sourcing, deduplication, storage, retries and human review. No native IMI streaming transport or response-time guarantee is implied.
 
-## Use Cases
+See the canonical [README integration guide](../README.md), its four diagrams, [documentation index](../docs/INDEX.md) and [API specification](../docs/API_SPEC.md).
 
-- **Dashboards** — add structured macro event intelligence to Indian market dashboards.
-- **Copilots** — ground LLM workflows in JSON sector impact analysis.
-- **Internal research** — reduce the manual interpretation bottleneck after macro, policy, commodity, weather, and geopolitical events.
-- **Policy impact analysis** — review RBI, SEBI, fiscal, and commodity events as sector incidence vectors.
-- **Risk review** — inspect sector exposure intelligence before a human analyst makes a decision.
-
-## Output Format
-
-Every call returns a JSON object. The canonical key is `sector_vector` (a sector → signed-weight mapping), alongside event metadata, confidence fields, and market context when available.
-
-```json
-{
-  "event": "sebi_regulation_tightening",
-  "sector_vector": { "broking": -0.58, "amc": -0.49, "banking": -0.12 },
-  "vix_regime": "normal",
-  "confidence": 0.74
-}
-```
-
-## Related AION packages
-
-- [aion-indian-market-calendar](https://pypi.org/project/aion-indian-market-calendar/) — NSE/MCX/Muhurat trading calendar
-- [aion-sectormap](https://pypi.org/project/aion-sectormap/) — NSE ticker → sector / industry lookup
-- [aion-volweight](https://pypi.org/project/aion-volweight/) — VIX-regime confidence weighting
-- [aion-newsimpact](https://pypi.org/project/aion-newsimpact/) — historical headline impact search
-
----
-
-AION Analytics — Built for Indian markets.
+**Access status (10 November 2026):** New passkey enrollment is temporarily unavailable. Existing package installation is not proof that new API keys can presently be issued.

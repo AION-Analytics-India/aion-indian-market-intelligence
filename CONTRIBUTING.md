@@ -1,34 +1,24 @@
-# Contributing
+# Contributing to AION Indian Market Intelligence public integrations
 
-Thanks for taking the time. Issues and pull requests are both welcome.
+This repository contains **public documentation, client/distribution material and separately licensed utility packages**. It does **not** contain the hosted proprietary model, inference engine, private taxonomy, live market feeds or production billing systems.
 
-## Reporting a problem
+## Reporting discrepancies
 
-Open an issue describing what you expected, what happened, and how to reproduce
-it. If the problem is a wrong value rather than a crash, include the input and
-the source you are checking against. Corrections backed by a primary source are
-the most useful thing you can send us.
+Provide the affected file or public URL, published version and exact reproduction. For an economic interpretation or sector-sign issue, supply a traceable source or clearly identify the example as synthetic. Remove personal data, credentials and client-submitted confidential text.
 
-## Pull requests
+Security issues should not be posted with exploit details in public issues. Use the project's approved private disclosure contact through [AION Analytics](https://aionanalytics.in/contact).
 
-1. Fork and branch from `main`.
-2. Add a test for behaviour you change or add.
-3. Run the test suite before opening the PR.
-4. Keep to PEP 8, four spaces, type hints where they clarify intent.
-5. One logical change per pull request.
+## Change workflow
 
-## Scope
+1. Base proposed documentation changes on the latest IMI canonical [README](README.md), [API specification](docs/API_SPEC.md) and [documentation index](docs/INDEX.md).
+2. State the published artifact/version. Do not infer runtime behavior from a newer, unreleased local file.
+3. Test code snippets in a stubbed client environment; do not spend live free-tier quota or create production identities for documentation tests.
+4. Preserve caller-supplied-input, demo/API quota, REST/Python/MCP, uncertainty and licensing distinctions.
+5. Run a link, syntax and Mermaid validation pass for changed documentation. Do not mirror these docs as separately maintained sources in trading repositories.
+6. Keep changes scoped and provide evidence; no inference, billing, trading or payment release is authorized by a documentation PR.
 
-This project is infrastructure. It is built to inform, not to advise, and it
-does not issue trading recommendations. Contributions that turn outputs into
-buy or sell signals are out of scope.
+## Licensing
 
-## Licence
+**Do not assume one repository-wide license covers all content and packages.** The hosted IMI model and published Python API client are proprietary. The separately published MCP wrapper has its own license, and `packages/` utilities each carry their own license file. Check the applicable file and obtain maintainer permission where required before reuse or contribution.
 
-By contributing you agree that your work is licensed under the same licence as
-this repository.
-
-## Links
-
-- Website: https://aionanalytics.in/
-- Organisation: https://github.com/AION-Analytics-India
+[Website](https://aionanalytics.in/) · [Public documentation index](docs/INDEX.md)

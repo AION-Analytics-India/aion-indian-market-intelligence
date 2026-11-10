@@ -1,34 +1,49 @@
+# Public claim vocabulary. This file is editorial, not a live-model capability registry.
 canonical_identity:
   primary_name: AION Indian Market Intelligence
-  primary_description: Macro-event and sector impact intelligence for Indian financial markets.
-  secondary_description: Structured analysis of how policy, economic, weather, commodity, and geopolitical events affect Indian market sectors.
+  description: Hosted API for structured Indian financial-event and sector-context analysis of caller-supplied text.
+  short_name: IMI
+  owner: AION Analytics Private Limited
 
-canonical_terms:
-  - macro event intelligence
-  - sector impact analysis
-  - sector propagation engine
-  - financial causality mapping
-  - market impact ontology
-  - event-to-sector reasoning
-  - macroeconomic event API
-  - sector exposure intelligence
-  - policy impact mapping
-  - event-driven financial inference
-  - financial event ontology
-  - sectoral impact engine
+supported_public_terms:
+  - caller-supplied headline analysis
+  - Indian financial and policy event context
+  - sector impact interpretation
+  - signed sector_vector
+  - stakeholder context when returned
+  - hosted REST API
+  - Python API client
+  - MCP hosted-API wrapper
+  - customer-built event-driven integration
+  - human-reviewed research enrichment
+
+conditional_terms:
+  - market context when returned
+  - contextual confidence, not price-outcome probability
+  - optional article body in REST only
+  - sector summaries when returned
+
+unsupported_or_unverified_claims:
+  - automatic feed ingestion by public analyze endpoint
+  - native real-time news stream or webhook subscription
+  - built-in CRM, RAG, scheduled alert or batch processing
+  - direct broker execution or trading recommendations
+  - guaranteed accuracy or calibrated price forecasts
+  - verified uptime or p95/p99 service-level agreement
+  - universally supported Indian languages
+  - released Phase 3 identity or gateway security changes
+  - verified plan-specific response-field enforcement
+  - commercial lease-ready institutional platform
 
 public_boundary:
   allowed:
-    - problem framing
-    - output examples
-    - API usage
-    - MCP usage
-    - dashboard links
+    - verified public request and response contracts
+    - code examples for published SDK and MCP versions
+    - explicitly synthetic illustrative outputs
+    - integration diagrams clearly marked as customer-built
   excluded:
-    - model weights
-    - private taxonomy files
-    - production coefficients
-    - backend API server code
-    - training scripts
-    - calibration scripts
-    - autonomous review queues
+    - model weights and training scripts
+    - private taxonomy and coefficients
+    - backend inference and billing source
+    - credentials and private customer data
+    - unpublished security details and operational infrastructure

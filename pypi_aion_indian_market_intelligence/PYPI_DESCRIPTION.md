@@ -1,24 +1,29 @@
-# PyPI Long Description
+# aion-indian-market-intelligence — Python client for hosted IMI
 
-mcp-name: io.github.AION-Analytics/aion-indian-market-intelligence
+**Published version audited: 1.0.11.** This repository file is a release candidate description; changing it does not update the existing PyPI artifact.
 
-aion-indian-market-intelligence is an Indian market intelligence client package for macro event intelligence and sector impact analysis. It sends Indian financial headlines to the managed AION API and returns structured event intelligence centered on the canonical `sector_vector` key.
+AION Indian Market Intelligence (IMI) interprets **one caller-supplied Indian financial or policy headline** and returns structured sector/context JSON through the hosted AION API. The Python package is an access client. It contains no local inference model, training weights, proprietary taxonomy, news crawler, market quote feed, filing/PDF parser, event queue or broker execution service.
 
-Every call returns structured JSON for downstream dashboards, copilots, analyst workflows, and internal review tools. The package is an access layer for macro event analysis, policy impact analysis, event-driven market intelligence, and sector exposure intelligence. It is not an execution product, advice product, or local model runtime.
+### Published Python interface
 
-The package ships an MCP-compatible Indian market intelligence server, so Claude and other MCP clients can request sector impact analysis through the managed API. Install with `pip install aion-indian-market-intelligence`, then call `analyze()` or run the bundled MCP server.
+~~~python
+from aion_indian_market_intelligence import AIONClient
 
-Built for the NSE and BSE by AION Analytics.
+client = AIONClient(base_url="https://api.aionanalytics.in")
+result = client.analyze("RBI announces a change in its policy repo rate")
+print(result.get("sector_vector") or {})
+~~~
 
-## Client installation and import
+Set `AION_API_KEY` in your server environment or pass an eligible key to the client. Published version 1.0.11 accepts `headline` and optional `published_at`, **not** `body=`. To supply optional article body use the documented REST API where entitled. Its bundled default API hostname is legacy; pass the canonical base URL explicitly until an updated version is published.
 
-```bash
-python -m pip install aion-indian-market-intelligence
-```
+Use cases include analyst-reviewed fintech research, consumer-operated event enrichment, policy monitoring, sector-aware SaaS/CRM and RAG systems. The consumer provides source collection, verification, customer mapping, retries, storage, notifications and review.
 
-```python
-from aion_indian_market_intelligence import analyze
-assert callable(analyze)
-```
+Results are contextual interpretation, not market-return probabilities or investment recommendations. No measured latency or uptime SLA is implied.
 
-This import check does not call the hosted API. Inference requires an AION API key; current access terms and API examples are at https://aionanalytics.in/apis and https://aionanalytics.in/docs/api-reference.txt. The client does not distribute the proprietary inference engine or model weights.
+The separate `aion-indian-market-intelligence-mcp` package has its own version and license. It exposes `analyze_news(headline, published_at?)` and currently returns `sector_vector` only.
+
+Documentation: https://github.com/AION-Analytics-India/aion-indian-market-intelligence  
+API and terms: https://aionanalytics.in/apis  
+Complete integration examples: https://github.com/AION-Analytics-India/aion-indian-market-intelligence/blob/main/README.md
+
+**Availability notice as of 10 November 2026:** New passkey registration is temporarily unavailable. Verify current signup and entitlement status before promising immediate API-key issuance.

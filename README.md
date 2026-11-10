@@ -2,6 +2,10 @@
 
 **Indian market intelligence API for caller-supplied financial and policy events.** IMI adds structured context to a headline: how an event may relate to Indian market sectors and stakeholder groups. It is a hosted API product; this repository contains client and integration material, not the inference model or its weights.
 
+**Documentation map:** [API specification](docs/API_SPEC.md) · [Documentation index](docs/INDEX.md) · [Public-surface publication status](docs/PUBLICATION_STATUS.md). Public product/integration documents are maintained here; website and external platform copy are reviewed derivatives.
+
+**Availability, 10 November 2026:** New passkey enrollment is temporarily unavailable. The public Free API's configured limits are not proof that a new key can currently be issued. Check [current access terms](https://aionanalytics.in/apis). Published security fixes, plan-field decisions and optional processing behavior must not be described as active before release verification.
+
 ## What IMI does
 
 A polarity score can say that a headline reads positive or negative, but that single label does not show which sectors may be affected in different ways or which stakeholder perspectives matter. IMI accepts one caller supplied headline, with optional publication time and article body, and returns structured Indian market context, including a signed `sector_vector`, confidence, market context, sector summaries and stakeholder views.

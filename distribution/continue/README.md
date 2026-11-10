@@ -1,30 +1,18 @@
-# AION Indian Market Intelligence for Macro Event & Sector Impact Analysis Continue Configs
+# Continue and MCP configuration — AION IMI
 
-Continue Hub and local config assets for using `AION Indian Market Intelligence for Macro Event & Sector Impact Analysis` inside Continue.
+These are **integration configuration assets**, not a hosted model, independent news feed or native Continue inference service.
 
-Macro-event and sector impact intelligence for Indian financial markets.
+- `aion-indian-market-intelligence.yaml`: invokes the installed MCP console entrypoint.
+- `aion-indian-market-intelligence-uvx.yaml`: invokes the separately published MCP wrapper using `uvx`.
 
-Structured analysis of how policy, economic, weather, and geopolitical events affect Indian market sectors.
+~~~bash
+uvx aion-indian-market-intelligence-mcp
+~~~
 
-Files:
+The published MCP wrapper `1.0.6` accepts `analyze_news(headline, published_at?)` and returns `sector_vector` only. It requires an entitled production `AION_API_KEY` configured through the MCP host's secret-management mechanism. The website demo credential is not an API key; free REST access alone does not establish MCP entitlement.
 
-- `aion-indian-market-intelligence.yaml`:
-  Uses the installed console entrypoint:
-  `aion-indian-market-intelligence-mcp`
+A consumer builds its own text ingestion, prompt/RAG storage, analyst review and alerts. The wrapper calls the hosted API and does not perform local inference.
 
-- `aion-indian-market-intelligence-uvx.yaml`:
-  Uses `uvx` to run the MCP server from PyPI without a manual package install.
+Canonical [IMI integration guide](../../README.md) · [API specification](../../docs/API_SPEC.md) · [MCP package source](https://github.com/AION-Analytics-India/aion-mcp-server).
 
-Recommended install path for the standard config:
-
-```bash
-pip install aion-indian-market-intelligence
-```
-
-Then add the YAML to:
-
-```text
-~/.continue/mcpServers/
-```
-
-Or publish the same YAML as a public Continue Hub config.
+Before submitting to Continue Hub, test both YAML files against the currently released package and validate the current catalogue/access terms. This source update alone is not a Continue Hub publication.

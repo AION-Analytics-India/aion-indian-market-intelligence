@@ -1,21 +1,20 @@
-# MCP Marketplace Listing
-# AION Indian Market Intelligence
+# IMI MCP marketplace listing — canonical draft
 
-**Name:** AION Indian Market Intelligence
-**Tagline:** Macro-event and sector impact intelligence for Indian financial markets.
-**Category:** Finance / Data Analysis
+**Status:** listing text maintained here; external marketplace publication and registry ownership require independent approval and provider readback.
 
-**Description:**
-AION Indian Market Intelligence lets Claude request structured macro event analysis and sector impact analysis for Indian financial headlines. It returns a JSON object centered on `sector_vector`, with event metadata and sector exposure intelligence from the managed AION API. Built for Indian market workflows, it covers policy, economic, weather, commodity, and geopolitical event interpretation without exposing private runtime logic or presenting the output as investment advice.
+**Name:** AION Indian Market Intelligence  
+**Category:** Finance / Developer tools  
+**Tagline:** Caller-supplied Indian financial-event context through the hosted AION API.
 
-**Capabilities:**
-- Request macro event analysis for Indian financial headlines
-- Return sector impact analysis through the canonical `sector_vector`
-- Assess policy impact analysis for RBI, SEBI, fiscal, commodity, weather, and geopolitical events
-- Provide event-driven market intelligence for dashboards, copilots, and review workflows
-- Keep the tool boundary explicit: structured interpretation, not trade execution or advice
+**Accurate capability summary:** The published `aion-indian-market-intelligence-mcp` 1.0.6 wrapper exposes the tool `analyze_news(headline, published_at?)`. It calls the hosted AION API using an entitled server-side `AION_API_KEY` and returns **`sector_vector` only**, not a full REST response or a locally executing model. It is useful as a component inside an analyst-reviewed agent, RAG, fintech-research or policy-monitoring workflow.
 
-**Example prompts:**
-1. "Analyze this headline for NSE sector impact: 'RBI holds repo rate steady and indicates the tightening cycle may pause.'"
-2. "How would a SEBI tightening of F&O margin rules affect Indian broking and AMC sectors?"
-3. "Convert today's RBI policy headline into a sector_vector for an internal market-intelligence dashboard."
+**Out of scope:** no automatic news feeds, document ingestion, event monitoring, batch endpoint, native alerts, CRM connection, portfolio-risk engine, broker order placement, advice, guaranteed model accuracy or calibrated market-return prediction.
+
+**Example prompts** (user supplies the quoted item):
+- "Summarize the sector context of this caller-supplied RBI policy headline."
+- "Analyze the likely sector-context differences in this hypothetical SEBI disclosure headline."
+- "Attach the returned sector_vector to my own research record for analyst review."
+
+**Access:** This package uses a production API key, **not** a website demo key. Published free REST entitlement does not itself authorize MCP access. Current terms: https://aionanalytics.in/apis. New passkey enrollment was temporarily unavailable as of 10 November 2026.
+
+**Canonical details:** [IMI API specification](docs/API_SPEC.md) · [MCP wrapper source](https://github.com/AION-Analytics-India/aion-mcp-server). License terms belong to the separate MCP package owner; do not alter them in marketplace copy.
