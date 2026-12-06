@@ -22,7 +22,7 @@
 
 - Re-fetch current destination content/commit before publishing; never overwrite newer changes from other agents.
 - Validate REST/SDK/MCP field boundaries and the website-demo/free-API split.
-- Reflect the temporary enrollment pause on access pages until the authorized security fix is deployed and verified, without publishing vulnerability details.
+- Keep access wording as a pointer to the website's API catalogue rather than a dated status copy.
 - Preserve the current shared site header, origin registration guard, WAF rules and unrelated working-tree edits. Prefer static-only, scoped website release.
 - Verify rendered Markdown/diagrams, responsive layout (375/768/1100/1440 px), example syntax, URL targets and provider-native readback.
 - For PyPI or marketplace, staging documentation **does not** authorize version bump, upload or publication.

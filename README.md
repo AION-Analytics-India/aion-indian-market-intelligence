@@ -4,7 +4,7 @@
 
 **Documentation map:** [API specification](docs/API_SPEC.md) · [Documentation index](docs/INDEX.md) · [Public-surface publication status](docs/PUBLICATION_STATUS.md). Public product/integration documents are maintained here; website and external platform copy are reviewed derivatives.
 
-**Availability, 10 November 2026:** New passkey enrollment is temporarily unavailable. The public Free API's configured limits are not proof that a new key can currently be issued. Check [current access terms](https://aionanalytics.in/apis). Published security fixes, plan-field decisions and optional processing behavior must not be described as active before release verification.
+**Access:** API keys, plans and current key availability are stated on the [API catalogue](https://aionanalytics.in/apis) and the [IMI product page](https://aionanalytics.in/models/indian-market-intelligence); those pages are authoritative and are not repeated here.
 
 ## What IMI does
 
@@ -356,7 +356,7 @@ When adapting this guide:
 - Copy diagrams only with the accompanying integration-boundary and limitations text. A customer-built workflow diagram is not evidence that AION operates the workflow.
 - Show measured examples only when they come from a documented and reviewable response; otherwise label values and workflows synthetic.
 - Check entitlement, demo allowance and pricing against the live [API catalogue](https://aionanalytics.in/apis) before publishing. The demo is not a production API entitlement.
-- Do not publish security fixes, new identity flows, field gating or performance claims as live until their deployment and readback are verified.
+- Do not publish new identity flows, field gating or performance claims as live until their deployment and readback are verified.
 - Keep model weights, private taxonomy, coefficients, training and inference implementation outside public documentation.
 
 ## Links
@@ -374,3 +374,5 @@ When adapting this guide:
 ## Licensing
 
 The hosted IMI model and Python client are proprietary. No model weights are distributed. The MCP wrapper and utility packages have separate licenses; check the license file in each repository before reuse.
+
+What each licence covers: the three utility packages under `packages/` are licensed under their own Apache-2.0 `LICENSE` files, which cover only that package's code and documentation. The rest of this repository (documentation, examples and listing material) has no open-source licence and is published for reading and integration reference. The hosted IMI model, its weights and its methodology are not licensed by any file in this repository.

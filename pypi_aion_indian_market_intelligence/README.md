@@ -48,4 +48,4 @@ A consumer may enrich an authorized event stream, portfolio research item, RAG i
 
 See the canonical [README integration guide](../README.md), its four diagrams, [documentation index](../docs/INDEX.md) and [API specification](../docs/API_SPEC.md).
 
-**Access status (10 November 2026):** New passkey enrollment is temporarily unavailable. Existing package installation is not proof that new API keys can presently be issued.
+**Access:** installing the package does not issue an API key. Current key availability and plans: https://aionanalytics.in/apis.

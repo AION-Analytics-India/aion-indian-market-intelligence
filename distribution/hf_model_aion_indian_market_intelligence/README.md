@@ -48,6 +48,6 @@ This is a usage example, **not proof of a live authenticated result**. No synthe
 
 Classification confidence is not the probability of a market movement. Sector context is not a recommendation, trading signal, broker integration, market quote or guaranteed forecast. No verified uptime or latency SLA is claimed.
 
-Website demo allowance is separate from production API entitlement. New passkey enrollment was temporarily unavailable as of 10 November 2026; verify current [access terms](https://aionanalytics.in/apis) before registration.
+Website demo allowance is separate from production API entitlement. Current key availability and plans are stated on the [API catalogue](https://aionanalytics.in/apis).
 
 Canonical [integration README](https://github.com/AION-Analytics-India/aion-indian-market-intelligence/blob/main/README.md) · [API specification](https://github.com/AION-Analytics-India/aion-indian-market-intelligence/blob/main/docs/API_SPEC.md) · [website model page](https://aionanalytics.in/models/indian-market-intelligence).

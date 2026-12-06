@@ -82,7 +82,7 @@ Returns `sector_vector` only. Does not return all REST fields, fetch feeds, run 
 
 According to the audited catalogue, the Free REST plan is configured for 10 successful requests per rolling 30 days and a 10-per-rolling-24-hours limit, with verified email and a verified passkey. Other plans have different quotas and integration entitlements; use the [current catalogue](https://aionanalytics.in/apis) for commercial terms. **Live signup, passkey and quota lifecycle were not verified end to end in the audit.**
 
-**Availability notice (10 November 2026):** new passkey enrollment is temporarily unavailable. New API-key issuance must not be presented as immediately available until the authorized release is complete.
+**Availability:** current key availability and plans are stated on the [API catalogue](https://aionanalytics.in/apis); check it before relying on new key issuance.
 
 The [website browser demo](https://aionanalytics.in/demo/key) is separate from an API key: the audited website configuration provides three IMI analyses per device/browser pass per rolling seven days, 30 per network per rolling seven days, and an optional verified-passkey allowance of ten. This is **not** an additional API entitlement. The demo is subject to its own current access terms.
 

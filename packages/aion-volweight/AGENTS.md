@@ -1,5 +1,4 @@
 # aion-volweight — AGENTS.md
-# Path: /Users/lokeshgupta/aion_open_source/packages/aion-volweight/
 # Last updated: 2026-06-05
 
 ## Identity

@@ -85,7 +85,6 @@ mapper.get_sector("INVALID", default="N/A")   # 'N/A'
 
 ## Related AION Packages
 
-- `aion-taxonomy` — India macro event taxonomy and sector matrix
 - `aion-volweight` — VIX-regime confidence weighting
 - `aion-newsimpact` — historical headline impact search
 

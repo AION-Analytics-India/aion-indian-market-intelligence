@@ -115,7 +115,6 @@ adjusted = adjust_confidence(results.average_similarity, vix=18.5)
 
 - `aion-volweight` — VIX-regime confidence weighting
 - `aion-sectormap` — NSE ticker → sector mapping
-- `aion-taxonomy` — event taxonomy and sector matrix
 
 ## License
 

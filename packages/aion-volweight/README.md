@@ -95,7 +95,6 @@ adjust_confidence(0.85, 22.0, config=config)
 
 - `aion-newsimpact` — pairs with VolWeight to discount similarity confidence
 - `aion-sectormap` — NSE ticker → sector mapping
-- `aion-taxonomy` — event taxonomy and sector matrix
 
 ## License
 

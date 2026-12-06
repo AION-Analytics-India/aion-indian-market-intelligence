@@ -26,4 +26,4 @@ Documentation: https://github.com/AION-Analytics-India/aion-indian-market-intell
 API and terms: https://aionanalytics.in/apis  
 Complete integration examples: https://github.com/AION-Analytics-India/aion-indian-market-intelligence/blob/main/README.md
 
-**Availability notice as of 10 November 2026:** New passkey registration is temporarily unavailable. Verify current signup and entitlement status before promising immediate API-key issuance.
+**Availability:** current key availability and plans are stated at https://aionanalytics.in/apis.

@@ -1,5 +1,4 @@
 # aion-newsimpact — AGENTS.md
-# Path: /Users/lokeshgupta/aion_open_source/packages/aion-newsimpact/
 # Last updated: 2026-06-05
 
 ## Identity

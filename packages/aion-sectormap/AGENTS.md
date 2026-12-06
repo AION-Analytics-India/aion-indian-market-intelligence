@@ -1,5 +1,4 @@
 # aion-sectormap — AGENTS.md
-# Path: /Users/lokeshgupta/aion_open_source/packages/aion-sectormap/
 # Last updated: 2026-06-05
 
 ## Identity

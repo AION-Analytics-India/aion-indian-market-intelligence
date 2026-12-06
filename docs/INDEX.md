@@ -25,7 +25,7 @@
 - The service returns structured event/sector interpretation. It **does not** supply a live news feed, parse external filings/PDFs, operate your event queue, execute orders or guarantee market outcomes.
 - Published Python client `1.0.11` accepts `headline` and `published_at`, **not** `body`. Its legacy default hostname requires an explicit canonical `base_url` in examples until a package release corrects it.
 - The separate MCP wrapper `1.0.6` exposes `analyze_news(headline, published_at)` and currently returns `sector_vector` only.
-- Web demo allowances and production API entitlements are separate. **As of 10 November 2026, new passkey enrollment is temporarily unavailable**; do not describe new API-key issuance as immediately available. Existing authorized access is not the same as new enrollment.
+- Web demo allowances and production API entitlements are separate. Current key availability is stated on the [API catalogue](https://aionanalytics.in/apis); do not restate it here. Existing authorized access is not the same as new enrollment.
 - Market-quality scores, production latency/availability guarantees, plan-specific response-field enforcement and any optional downstream data-processing claim require additional verification. Do not invent them.
 
 ## Documentation maintenance rules
