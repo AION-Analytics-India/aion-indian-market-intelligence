@@ -1,5 +1,8 @@
 # AION Indian Market Intelligence (IMI)
 
+[![Product page](https://img.shields.io/badge/product%20page-aionanalytics.in-0b7285)](https://aionanalytics.in/models/indian-market-intelligence)
+[![API plans](https://img.shields.io/badge/API-plans-888)](https://aionanalytics.in/apis)
+
 **Indian market intelligence API for caller-supplied financial and policy events.** IMI adds structured context to a headline: how an event may relate to Indian market sectors and stakeholder groups. It is a hosted API product; this repository contains client and integration material, not the inference model or its weights.
 
 **Documentation map:** [API specification](docs/API_SPEC.md) · [Documentation index](docs/INDEX.md) · [Public-surface publication status](docs/PUBLICATION_STATUS.md). Public product/integration documents are maintained here; website and external platform copy are reviewed derivatives.
