@@ -80,11 +80,11 @@ Returns `sector_vector` only. Does not return all REST fields, fetch feeds, run 
 
 ## Access, plans and browser demo
 
-According to the audited catalogue, the Free REST plan is configured for 10 successful requests per rolling 30 days and a 10-per-rolling-24-hours limit, with verified email and a verified passkey. Other plans have different quotas and integration entitlements; use the [current catalogue](https://aionanalytics.in/apis) for commercial terms. **Live signup, passkey and quota lifecycle were not verified end to end in the audit.**
+Every plan, including the free REST plan, needs a verified email and a verified passkey. Plan quotas and integration entitlements are stated on the [current catalogue](https://aionanalytics.in/apis) and are not repeated here. **As of 8 December 2026, self-service API keys are paused for new sign-ups** (new passkey registration is held); existing keys keep working under their terms. Developer access is by request: email contact@aionanalytics.in with the subject "Developer API access: Indian Market Intelligence".
 
 **Availability:** current key availability and plans are stated on the [API catalogue](https://aionanalytics.in/apis); check it before relying on new key issuance.
 
-The [website browser demo](https://aionanalytics.in/demo/key) is separate from an API key: the audited website configuration provides three IMI analyses per device/browser pass per rolling seven days, 30 per network per rolling seven days, and an optional verified-passkey allowance of ten. This is **not** an additional API entitlement. The demo is subject to its own current access terms.
+The [website browser demo](https://aionanalytics.in/demo/key?product=imi) is separate from an API key and is **not** an API entitlement. A demo key needs an email address and a passkey; the passkey is required. The key gives a fixed total of headline analyses that does not renew; signing in on the demo page with the same passkey gives a larger total on that passkey instead, and a shared-network ceiling applies. The demo key page states the current numbers.
 
 ## Errors, retries and real-time integration
 

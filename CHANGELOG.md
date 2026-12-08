@@ -1,5 +1,12 @@
 # Changelog
 
+## [Access wording] - 2026-12-08
+
+- README and `docs/API_SPEC.md`: new developer access is by request while self-service API keys are paused for new sign-ups; existing keys keep working.
+- The website demo passkey is required, not optional (a demo key is refused without one since 4 December 2026). The earlier text called it optional.
+- Plan and demo numbers are no longer typed here; the API catalogue and the demo key page state them from AION's billing catalogue, so this repository cannot drift from them.
+- **Documentation-only change.** No API runtime, billing, website, PyPI package or MCP registry was changed by this commit.
+
 ## [Public documentation reconciliation] — 2026-11-10
 
 - Established `docs/INDEX.md` and `docs/PUBLICATION_STATUS.md` as the canonical IMI documentation map and cross-platform release ledger.
