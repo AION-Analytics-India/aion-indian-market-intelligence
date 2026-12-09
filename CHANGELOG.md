@@ -1,5 +1,12 @@
 # Changelog
 
+## [Access wording correction] - 2026-12-09
+
+- Corrects the 8 December entry below, which is kept as written. Since 8 December 2026 (evening) AION sign-up uses no passkeys: a free API key and a website demo key need a verified email (a one-time code sent to the address) and a consented device check (one free key per device). Self-service free API keys are available again; requesting developer access by email remains another route.
+- README, `docs/API_SPEC.md` and the Hugging Face Space README no longer say a passkey is required or that self-service keys are paused. Dated history (10 November) is kept. Numbers are still not typed here.
+- Checked against the live API catalogue, demo key page and IMI model page on 9 December 2026.
+- **Documentation-only change.** No API runtime, billing, website, PyPI package or MCP registry was changed by this commit.
+
 ## [Access wording] - 2026-12-08
 
 - README and `docs/API_SPEC.md`: new developer access is by request while self-service API keys are paused for new sign-ups; existing keys keep working.

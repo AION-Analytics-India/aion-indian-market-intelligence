@@ -80,11 +80,11 @@ Returns `sector_vector` only. Does not return all REST fields, fetch feeds, run 
 
 ## Access, plans and browser demo
 
-Every plan, including the free REST plan, needs a verified email and a verified passkey. Plan quotas and integration entitlements are stated on the [current catalogue](https://aionanalytics.in/apis) and are not repeated here. **As of 8 December 2026, self-service API keys are paused for new sign-ups** (new passkey registration is held); existing keys keep working under their terms. Developer access is by request: email contact@aionanalytics.in with the subject "Developer API access: Indian Market Intelligence".
+Every plan, including the free REST plan, needs a verified email (a one-time code sent to the address). No passkey is needed. Plan quotas and integration entitlements are stated on the [current catalogue](https://aionanalytics.in/apis) and are not repeated here. Free API keys are self-service on the [subscription page](https://aionanalytics.in/subscribe/indian-market-intelligence), with a consented device check (one free key per device) and per-network limits. Developer access can also be requested: email contact@aionanalytics.in with the subject "Developer API access: Indian Market Intelligence".
 
 **Availability:** current key availability and plans are stated on the [API catalogue](https://aionanalytics.in/apis); check it before relying on new key issuance.
 
-The [website browser demo](https://aionanalytics.in/demo/key?product=imi) is separate from an API key and is **not** an API entitlement. A demo key needs an email address and a passkey; the passkey is required. The key gives a fixed total of headline analyses that does not renew; signing in on the demo page with the same passkey gives a larger total on that passkey instead, and a shared-network ceiling applies. The demo key page states the current numbers.
+The [website browser demo](https://aionanalytics.in/demo/key?product=imi) is separate from an API key and is **not** an API entitlement. A demo key needs a verified email (one-time code) and the consented device check; no passkey is needed. The key gives a fixed total of headline analyses that does not renew, and a shared-network ceiling applies. The demo key page states the current numbers.
 
 ## Errors, retries and real-time integration
 

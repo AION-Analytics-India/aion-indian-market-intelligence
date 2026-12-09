@@ -13,7 +13,7 @@ short_description: Hosted API product information; see website for current demo 
 
 AION IMI is a hosted, API-key-governed intelligence service for **caller-supplied** Indian financial headlines. This repository copy is **not** the authoritative demo or entitlement contract.
 
-**Important release discrepancy:** The accompanying `app.py` is a **legacy Gradio implementation** with an independent daily rate-limit banner, obsolete API hostname and obsolete registration link. The current website demo has a **separate rolling-seven-day device/network/passkey allowance**. Do not publish or describe the local Gradio app as equivalent to that website demo without a technical migration, authorization and fresh provider-native tests.
+**Important release discrepancy:** The accompanying `app.py` is a **legacy Gradio implementation** with an independent daily rate-limit banner, obsolete API hostname and obsolete registration link. The current website demo has a **separate allowance** (verified email, one free key per device, a shared-network ceiling; no passkey since 8 December 2026). Do not publish or describe the local Gradio app as equivalent to that website demo without a technical migration, authorization and fresh provider-native tests.
 
 Current user-facing entry points:
 
