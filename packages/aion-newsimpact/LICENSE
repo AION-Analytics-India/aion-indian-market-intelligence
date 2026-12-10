@@ -1,4 +1,4 @@
-AION Proprietary Licence, version 1 (10 December 2026)
+AION Proprietary Licence, version 1.1 (10 December 2026)
 
 Copyright (c) 2026 AION Analytics Private Limited (India). All rights reserved.
 
@@ -16,26 +16,33 @@ Copyright (c) 2026 AION Analytics Private Limited (India). All rights reserved.
    and quote short passages with a citation of the source, as the law allows. This
    gives no other right.
 
-4. Commercial licence. To obtain a commercial licence, write to
+4. API subscribers. API subscribers in good standing may install and use the client
+   only to access AION's APIs under the Terms of Service. This applies despite
+   paragraph 2. Here "the client" means software in the Material that is made to
+   access AION's hosted APIs, and the "Terms of Service" are the terms published on
+   https://aionanalytics.in. Embedding the client in their own products, services or
+   systems still needs a written commercial licence.
+
+5. Commercial licence. To obtain a commercial licence, write to
    contact@aionanalytics.in.
 
-5. Hosted services. Access to AION's hosted APIs and websites is governed by the terms
+6. Hosted services. Access to AION's hosted APIs and websites is governed by the terms
    published on https://aionanalytics.in, not by this file.
 
-6. Earlier releases. If a version of the Material was released before this licence was
+7. Earlier releases. If a version of the Material was released before this licence was
    added under an open licence, that version keeps that licence. The licence history
    at the end of this file, where present, names those versions. This licence applies
    to every version released after it was added.
 
-7. Other parts. Third-party components, and any part that this file names as carrying
+8. Other parts. Third-party components, and any part that this file names as carrying
    its own licence, keep their own licences.
 
-8. No warranty. The Material is provided "as is", without warranty of any kind, express
+9. No warranty. The Material is provided "as is", without warranty of any kind, express
    or implied, including fitness for a particular purpose and non-infringement. To the
    extent the law allows, AION is not liable for any loss or damage arising from the
    Material or its use.
 
-9. Governing law. This licence is governed by the laws of India, and the courts of
+10. Governing law. This licence is governed by the laws of India, and the courts of
    India have jurisdiction over any dispute about it.
 
 Licence history and scope (added 10 December 2026)

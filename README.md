@@ -376,7 +376,7 @@ When adapting this guide:
 
 ## Licensing
 
-This repository is under the [AION Proprietary Licence](LICENSE) from 10 December 2026. The Python client and the three utility packages under `packages/` are under it from their next release. A commercial licence is required to use, embed or redistribute them; write to contact@aionanalytics.in.
+This repository is under the [AION Proprietary Licence](LICENSE) from 10 December 2026. The Python client and the three utility packages under `packages/` are under it from their next release. API subscribers in good standing may install and use the Python client only to access AION's APIs under the Terms of Service (paragraph 4 of the licence). Any other use of the client or the utility packages, including embedding them in your own products or redistributing them, needs a commercial licence; write to contact@aionanalytics.in.
 
 Earlier releases keep their licences: Python client versions 1.0.3 to 1.0.8 on PyPI were released under AGPL-3.0-or-later (1.0.9 to 1.0.11 were released as proprietary), and copies of the three utility packages taken before 10 December 2026 were licensed under Apache-2.0. The licence history is at the end of [LICENSE](LICENSE).
 
