@@ -376,6 +376,9 @@ When adapting this guide:
 
 ## Licensing
 
-The hosted IMI model and Python client are proprietary. No model weights are distributed. The MCP wrapper and utility packages have separate licenses; check the license file in each repository before reuse.
+This repository is under the [AION Proprietary Licence](LICENSE) from 10 December 2026. The Python client and the three utility packages under `packages/` are under it from their next release. A commercial licence is required to use, embed or redistribute them; write to contact@aionanalytics.in.
 
-What each licence covers: the three utility packages under `packages/` are licensed under their own Apache-2.0 `LICENSE` files, which cover only that package's code and documentation. The rest of this repository (documentation, examples and listing material) has no open-source licence and is published for reading and integration reference. The hosted IMI model, its weights and its methodology are not licensed by any file in this repository.
+Earlier releases keep their licences: Python client versions 1.0.3 to 1.0.8 on PyPI were released under AGPL-3.0-or-later (1.0.9 to 1.0.11 were released as proprietary), and copies of the three utility packages taken before 10 December 2026 were licensed under Apache-2.0. The licence history is at the end of [LICENSE](LICENSE).
+
+The hosted IMI model, its weights and its methodology are not distributed and are not licensed by any file in this repository. The MCP wrapper is a separate repository under AGPL-3.0-or-later: [aion-mcp-server](https://github.com/AION-Analytics-India/aion-mcp-server).
+

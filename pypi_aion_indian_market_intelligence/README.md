@@ -1,7 +1,7 @@
 # aion-indian-market-intelligence
 
 [![PyPI](https://img.shields.io/pypi/v/aion-indian-market-intelligence)](https://pypi.org/project/aion-indian-market-intelligence/)  
-**License:** Proprietary hosted-API client. No model weights are distributed.
+**Licence:** AION Proprietary Licence from the next release ([LICENSE](https://github.com/AION-Analytics-India/aion-indian-market-intelligence/blob/main/pypi_aion_indian_market_intelligence/LICENSE)). A commercial licence is required to use, embed or redistribute the client: contact@aionanalytics.in. Versions 1.0.3 to 1.0.8 were released under AGPL-3.0-or-later and keep that licence; 1.0.9 to 1.0.11 were released as proprietary. No model weights are distributed.
 
 AION Indian Market Intelligence is a hosted API for structured Indian sector and stakeholder context from **caller-supplied** financial and policy headlines. This Python package sends requests to the service. It does not provide local inference, automatic feed ingestion, market quotes, alerts, PDF extraction or trade execution.
 

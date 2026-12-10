@@ -27,3 +27,5 @@ API and terms: https://aionanalytics.in/apis
 Complete integration examples: https://github.com/AION-Analytics-India/aion-indian-market-intelligence/blob/main/README.md
 
 **Availability:** current key availability and plans are stated at https://aionanalytics.in/apis.
+
+**Licence:** AION Proprietary Licence from the next release ([LICENSE](https://github.com/AION-Analytics-India/aion-indian-market-intelligence/blob/main/pypi_aion_indian_market_intelligence/LICENSE)). A commercial licence is required to use, embed or redistribute the client: contact@aionanalytics.in. Versions 1.0.3 to 1.0.8 were released under AGPL-3.0-or-later and keep that licence; 1.0.9 to 1.0.11 were released as proprietary. No model weights are distributed.

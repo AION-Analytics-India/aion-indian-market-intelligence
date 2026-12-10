@@ -1,24 +1,15 @@
 # =============================================================================
-# AION Open-Source Project: AION SectorMap
+# AION Project: AION SectorMap
 # File: test_mapper.py
 # Description: Unit tests for SectorMapper class
-# License: Apache License, Version 2.0
+# License: AION Proprietary Licence (see LICENSE); earlier copies Apache-2.0
 #
 # Copyright 2026 AION Contributors
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+# AION Proprietary Licence: see LICENSE in this package.
+# Copies taken before 10 December 2026 were released under Apache-2.0 and keep that licence.
 #
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-#
-# AION Attribution: This file is part of the AION open-source ecosystem.
+# AION Attribution: This file is part of the AION ecosystem.
 # Please visit https://github.com/aion for more information.
 # =============================================================================
 """

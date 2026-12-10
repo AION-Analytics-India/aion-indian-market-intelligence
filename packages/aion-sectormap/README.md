@@ -4,7 +4,7 @@ NSE ticker to sector, industry, and GIN lookup for 591+ listed companies.
 
 ![PyPI](https://img.shields.io/pypi/v/aion-sectormap)
 ![Python](https://img.shields.io/pypi/pyversions/aion-sectormap)
-![License](https://img.shields.io/badge/License-Apache_2.0-blue)
+![License](https://img.shields.io/badge/License-Proprietary-lightgrey)
 
 `aion-sectormap` maps NSE (National Stock Exchange of India) ticker symbols to
 their sector, industry, business group, and Group Identification Number (GIN).
@@ -90,8 +90,8 @@ mapper.get_sector("INVALID", default="N/A")   # 'N/A'
 
 ## License
 
-Apache-2.0.
+AION Proprietary Licence from 10 December 2026; see [LICENSE](LICENSE). A commercial licence is required to use, embed or redistribute this package: contact@aionanalytics.in. Copies taken before 10 December 2026 were released under Apache-2.0 and keep that licence.
 
 ---
 
-*Part of the AION Analytics open-source ecosystem.*
+*Part of the AION Analytics ecosystem.*

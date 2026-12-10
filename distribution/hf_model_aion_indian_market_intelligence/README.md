@@ -2,7 +2,8 @@
 language:
   - en
 license: other
-license_name: proprietary-hosted-api-only
+license_name: aion-proprietary
+license_link: LICENSE
 tags:
   - finance
   - indian-markets

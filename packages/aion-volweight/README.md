@@ -4,7 +4,7 @@ VIX-regime confidence weighting for Indian market sector impact analysis.
 
 ![PyPI](https://img.shields.io/pypi/v/aion-volweight)
 ![Python](https://img.shields.io/pypi/pyversions/aion-volweight)
-![License](https://img.shields.io/badge/License-Apache_2.0-blue)
+![License](https://img.shields.io/badge/License-Proprietary-lightgrey)
 
 `aion-volweight` scales sector impact confidence based on the prevailing
 **India VIX** **volatility regime**. When volatility is elevated, impact
@@ -98,8 +98,8 @@ adjust_confidence(0.85, 22.0, config=config)
 
 ## License
 
-Apache-2.0.
+AION Proprietary Licence from 10 December 2026; see [LICENSE](LICENSE). A commercial licence is required to use, embed or redistribute this package: contact@aionanalytics.in. Copies taken before 10 December 2026 were released under Apache-2.0 and keep that licence.
 
 ---
 
-*Part of the AION Analytics open-source ecosystem.*
+*Part of the AION Analytics ecosystem.*

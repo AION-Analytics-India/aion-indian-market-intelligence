@@ -1,6 +1,6 @@
 # AION NewsImpact - Python Project Configuration
 # Copyright 2026 AION Analytics
-# Licensed under Apache License, Version 2.0
+# Licensed under the AION Proprietary Licence (see LICENSE); earlier copies Apache-2.0
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
@@ -11,7 +11,7 @@ name = "aion-newsimpact"
 version = "0.1.0"
 description = "Historical news impact analysis using semantic search for the AION ecosystem"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = { text = "LicenseRef-AION-Proprietary" }
 requires-python = ">=3.9"
 authors = [
     { name = "AION Analytics", email = "opensource@aion-analytics.org" }
@@ -35,7 +35,7 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Intended Audience :: Financial and Insurance Industry",
-    "License :: OSI Approved :: Apache Software License",
+    "License :: Other/Proprietary License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",

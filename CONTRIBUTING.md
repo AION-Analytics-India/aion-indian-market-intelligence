@@ -19,6 +19,6 @@ Security issues should not be posted with exploit details in public issues. Use 
 
 ## Licensing
 
-**Do not assume one repository-wide license covers all content and packages.** The hosted IMI model and published Python API client are proprietary. The separately published MCP wrapper has its own license, and `packages/` utilities each carry their own license file. Check the applicable file and obtain maintainer permission where required before reuse or contribution.
+This repository, the Python API client and the `packages/` utilities are under the AION Proprietary Licence (see `LICENSE`, including its licence history for earlier releases). The hosted IMI model is proprietary and not distributed. The separately published MCP wrapper keeps its own AGPL-3.0-or-later licence in its own repository. Check the applicable file and obtain maintainer permission where required before reuse or contribution.
 
 [Website](https://aionanalytics.in/) · [Public documentation index](docs/INDEX.md)

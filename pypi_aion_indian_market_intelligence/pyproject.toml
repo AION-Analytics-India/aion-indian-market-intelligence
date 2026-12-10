@@ -8,7 +8,7 @@ version = "1.0.11"
 description = "Hosted Indian market intelligence API client for financial event intelligence, macro event analysis, and sector impact analysis."
 readme = "PYPI_DESCRIPTION.md"
 requires-python = ">=3.10"
-license = { text = "Proprietary" }
+license = { text = "LicenseRef-AION-Proprietary" }
 authors = [{ name = "AION Analytics", email = "contact@aionanalytics.in" }]
 dependencies = [
   "requests>=2.31",
@@ -65,6 +65,7 @@ aion-indian-market-intelligence-mcp = "aion_indian_market_intelligence.mcp_serve
 
 [tool.setuptools]
 package-dir = { "" = "src" }
+license-files = ["LICENSE"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

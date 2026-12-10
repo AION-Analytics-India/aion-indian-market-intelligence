@@ -1,0 +1,57 @@
+AION Proprietary Licence, version 1 (10 December 2026)
+
+Copyright (c) 2026 AION Analytics Private Limited (India). All rights reserved.
+
+1. What this covers. This licence covers the software, models, data, documentation
+   and other material in the repository, package or listing that carries it (the
+   "Material"). AION Analytics Private Limited ("AION") owns the Material.
+
+2. No rights without a written commercial licence. Nothing here grants you a licence.
+   You may not use, copy, modify, adapt, translate, merge, publish, distribute,
+   sublicense, sell, rent or lend the Material, embed it in another product, service
+   or system, or create works derived from it, in whole or in part, unless AION has
+   given you a written commercial licence that covers that use.
+
+3. Reading and citing. You may read the Material where AION publishes it, link to it,
+   and quote short passages with a citation of the source, as the law allows. This
+   gives no other right.
+
+4. Commercial licence. To obtain a commercial licence, write to
+   contact@aionanalytics.in.
+
+5. Hosted services. Access to AION's hosted APIs and websites is governed by the terms
+   published on https://aionanalytics.in, not by this file.
+
+6. Earlier releases. If a version of the Material was released before this licence was
+   added under an open licence, that version keeps that licence. The licence history
+   at the end of this file, where present, names those versions. This licence applies
+   to every version released after it was added.
+
+7. Other parts. Third-party components, and any part that this file names as carrying
+   its own licence, keep their own licences.
+
+8. No warranty. The Material is provided "as is", without warranty of any kind, express
+   or implied, including fitness for a particular purpose and non-infringement. To the
+   extent the law allows, AION is not liable for any loss or damage arising from the
+   Material or its use.
+
+9. Governing law. This licence is governed by the laws of India, and the courts of
+   India have jurisdiction over any dispute about it.
+
+Licence history and scope (added 10 December 2026)
+
+- Until commit f886001 (20 September 2026) this repository carried an AGPL-3.0 LICENSE
+  file at its root. Copies taken before that commit keep whatever rights that file
+  granted. From 10 December 2026 the rest of this repository is under this licence.
+- Python client "aion-indian-market-intelligence": versions 1.0.3 to 1.0.8 on PyPI
+  (May to June 2026) were released under AGPL-3.0-or-later and keep that licence.
+  Versions 1.0.9 to 1.0.11 were released as proprietary. From the next release the
+  client is under this licence.
+- The three utility packages under packages/ (aion-newsimpact, aion-sectormap,
+  aion-volweight) were never released on PyPI. Copies taken from this repository up to
+  commit 37173d8 (9 December 2026) were licensed under Apache-2.0 and keep that licence. From the
+  next commit they are under this licence.
+- The AION MCP server is a separate repository and package
+  (https://github.com/AION-Analytics-India/aion-mcp-server) under AGPL-3.0-or-later.
+  This file does not change its licence. The listing text in publish_assets/aion-mcp-server/
+  describes that separately licensed server.
